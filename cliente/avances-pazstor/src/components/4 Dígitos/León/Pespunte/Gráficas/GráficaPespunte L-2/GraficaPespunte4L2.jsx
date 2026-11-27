@@ -48,7 +48,7 @@ const GraficaPespunte4L2 = ({ onTotalChange }) => {
     return () => {
       clearInterval(intervalo);
       socket.off("connect");
-      socket.off("actualizar-Pespunte244-4");
+      socket.off("actualizar-4D-Pespunte244");
       socket.off("disconnect");
     };
 

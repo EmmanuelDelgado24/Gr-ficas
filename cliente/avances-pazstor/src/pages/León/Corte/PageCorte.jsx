@@ -143,7 +143,7 @@ export const PageCorte = () => {
   const sumarEmpleadosCorte = empleadoscort.length;
 
   const setTotalCorte1 = useCallback((valor) => {
-    setTotales((prev) => ({ ...prev, corte2: valor }));
+    setTotales((prev) => ({ ...prev, corte1: valor }));
   }, []);
 
   const setTotalCorte2 = useCallback((valor) => {
@@ -167,7 +167,7 @@ export const PageCorte = () => {
   }, []);
 
   const setTotalCorte14 = useCallback((valor) => {
-    setTotales((prev) => ({ ...prev, corte24: valor }));
+    setTotales((prev) => ({ ...prev, corte14: valor }));
   }, []);
 
   const setTotalCorte24 = useCallback((valor) => {

@@ -60,6 +60,8 @@ import {PageBuscar} from "../pages/Ingenieria/Buscar.jsx";
 import {PageEliminar} from "../pages/Ingenieria/Eliminar.jsx";
 import {PageBusqueda} from "../pages/Ingenieria/Busqueda.jsx"
 import {PageBusqueda5} from "../pages/Ingenieria/Busqueda5.jsx"
+
+import PageProduccion from "../pages/Produccion/PageProduccion.jsx"
 // import Footer from '../util/Footer.jsx';
 import Layout from '../util/Layout.jsx'; 
 
@@ -128,6 +130,8 @@ const AppRouter = () => {
                     <Route path="/Ingenieria/Busqueda" element={<PageBusqueda/>} />
                     <Route path="/Ingenieria/Busqueda5" element={<PageBusqueda5/>} /> 
                     <Route path="/Ingenieria/EliminarModelo" element={<PageEliminar/>} /> 
+
+                    <Route path="/Produccion/PageProduccion" element={<PageProduccion/>} /> 
                 </Routes>
             </Layout>
         </Router>

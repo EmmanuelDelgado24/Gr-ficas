@@ -7,10 +7,11 @@ export const Navbar = () => {
   const [activeDropdown, setActiveDropdown] = useState(null);   // primer nivel
   const [isOpenB, setIsOpenB] = useState(false);                // segundo nivel (CRUD Modelo)
   const [isOpenTableros, setIsOpenTableros] = useState(false);
-  const [isOpenCalidadCue, setIsOpenCalidadCue] = useState(false);   
-  const [isOpenCalidadMD, setIsOpenCalidadMD] = useState(false);  
-  const [isOpenCalidadLeon, setIsOpenCalidadLeon] = useState(false);  
-     // segundo nivel (Búsqueda)
+  const [isOpenCalidadCue, setIsOpenCalidadCue] = useState(false);
+  const [isOpenCalidadMD, setIsOpenCalidadMD] = useState(false);
+  const [isOpenCalidadLeon, setIsOpenCalidadLeon] = useState(false);
+  const [isOpenInventario, setIsOpenInventario] = useState(false);
+  // segundo nivel (Búsqueda)
 
   const menuRef = useRef(null);
   const rol = localStorage.getItem("rol") || "";
@@ -25,6 +26,7 @@ export const Navbar = () => {
     setIsOpenCalidadCue(false);
     setIsOpenCalidadMD(false);
     setIsOpenCalidadLeon(false);
+    setIsOpenInventario(false);
   };
 
   // Cerrar todo al hacer click fuera o con Escape
@@ -115,7 +117,7 @@ export const Navbar = () => {
           >
             <ul className="mt-3 md:mt-4 flex flex-col md:flex-row md:items-center font-medium rounded-lg bg-[#27484D] md:bg-transparent md:space-x-8">
               {/* ---------------- CUERÁMARO ---------------- */}
-              {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro"]) && (
+              {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "corte_cueramaro", "coordinado_cueramaro", "pespunte_cueramaro", "montado_cueramaro", "adorno_cueramaro", "auditoria_cueramaro", "embarque_cueramaro"]) && (
                 <li className="relative">
                   <button
                     onClick={() => {
@@ -137,42 +139,42 @@ export const Navbar = () => {
                               bg-[#1F3C40] rounded-lg shadow-sm`}
                   >
                     <ul className="flex flex-col space-y-1 px-2 py-2">
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "corte_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "corte_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Corte" className={ddLinkClass} onClick={closeAllMenus}>
                             Corte
                           </NavLink>
                         </li>
                       )}
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "coordinado_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "coordinado_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Coordinado" className={ddLinkClass} onClick={closeAllMenus}>
                             Coordinado
                           </NavLink>
                         </li>
                       )}
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "pespunte_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "pespunte_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Pespunte" className={ddLinkClass} onClick={closeAllMenus}>
                             Pespunte
                           </NavLink>
                         </li>
                       )}
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "montado_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "montado_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Montado" className={ddLinkClass} onClick={closeAllMenus}>
                             Montado
                           </NavLink>
                         </li>
                       )}
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "montado_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "montado_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Adorno" className={ddLinkClass} onClick={closeAllMenus}>
                             Adorno
                           </NavLink>
                         </li>
                       )}
-                      {hasRole(["admin", "ingenieria_cueramaro", "gerencia", "planta_cueramaro", "montado_cueramaro"]) && (
+                      {hasRole(["admin", "ingenieria_cueramaro", "planta_cueramaro", "montado_cueramaro"]) && (
                         <li>
                           <NavLink to="/Cueramaro/Auditoria" className={ddLinkClass} onClick={closeAllMenus}>
                             Auditoria
@@ -192,7 +194,7 @@ export const Navbar = () => {
               )}
 
               {/* ---------------- MANUEL DOBLADO ---------------- */}
-              {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado"]) && (
+              {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "corte_m_doblado", "coordinado_m_doblado", "pespunte_m_doblado", "montado_m_doblado", "adorno_m_doblado", "auditoria_m_doblado", "embarque_m_doblado", "inyeccion_m_doblado", "preacabado_m_doblado", "suela_m_doblado"]) && (
                 <li className="relative">
                   <button
                     onClick={() => {
@@ -214,34 +216,34 @@ export const Navbar = () => {
                               bg-[#1F3C40] rounded-lg shadow-sm`}
                   >
                     <ul className="flex flex-col space-y-1 px-2 py-2">
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "inyeccion_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "inyeccion_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Inyeccion" className={ddLinkClass} onClick={closeAllMenus}>Inyección</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "preacabado_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "preacabado_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Preacabado" className={ddLinkClass} onClick={closeAllMenus}>Preacabado</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "suela_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "suela_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Suela" className={ddLinkClass} onClick={closeAllMenus}>Suela</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "corte_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "corte_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Corte" className={ddLinkClass} onClick={closeAllMenus}>Corte</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "coordinado_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "coordinado_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Coordinado" className={ddLinkClass} onClick={closeAllMenus}>Coordinado</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "pespunte_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "pespunte_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Pespunte" className={ddLinkClass} onClick={closeAllMenus}>Pespunte</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "montado_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "montado_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Montado" className={ddLinkClass} onClick={closeAllMenus}>Montado</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "adorno_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "adorno_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Adorno" className={ddLinkClass} onClick={closeAllMenus}>Adorno</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "auditoria_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "auditoria_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Auditoria" className={ddLinkClass} onClick={closeAllMenus}>Auditoria</NavLink></li>
                       )}
-                      {hasRole(["admin", "ingenieria_m_doblado", "gerencia", "planta_m_doblado", "embarque_m_doblado"]) && (
+                      {hasRole(["admin", "ingenieria_m_doblado", "planta_m_doblado", "embarque_m_doblado"]) && (
                         <li><NavLink to="/ManuelDoblado/Embarque" className={ddLinkClass} onClick={closeAllMenus}>Embarque</NavLink></li>
                       )}
                     </ul>
@@ -421,7 +423,7 @@ export const Navbar = () => {
                               className={`${isOpenCalidadMD ? "block" : "hidden"} 
                               md:absolute md:left-full md:top-0 
                               w-full md:w-56 bg-[#1F3C40] rounded-lg shadow-sm`}
-                                          >
+                            >
                               <ul className="py-2">
                                 <li>
                                   <NavLink to="/Calidad/ManuelDoblado/Corte" className={ddLinkClass} onClick={closeAllMenus}>
@@ -623,6 +625,39 @@ export const Navbar = () => {
                               <li>
                                 <NavLink to="/Ingenieria/" className={ddLinkClass} onClick={closeAllMenus}>
                                   Reporte Tableros
+                                </NavLink>
+                              </li>
+                            </ul>
+                          </div>
+                        </li>
+
+                        {/* INVENTARIO */}
+                        <li className="relative">
+                          <button
+                            type="button"
+                            className="flex items-center justify-between w-full px-4 py-2 hover:bg-[#3a5c62] text-white"
+                            onClick={() => setIsOpenInventario((v) => !v)}
+                            aria-expanded={isOpenInventario}
+                          >
+                            Inventario
+                            <svg className="w-2.5 h-2.5 ms-3 rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 6 10">
+                              <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4" />
+                            </svg>
+                          </button>
+                          <div
+                            className={`${isOpenInventario ? "block" : "hidden"} 
+                                    md:absolute md:right-full md:top-0 
+                                    w-full md:w-56 bg-[#1F3C40] rounded-lg shadow-sm`}
+                          >
+                            <ul className="py-2">
+                              <li>
+                                <NavLink to="/Produccion/PageProduccion" className={ddLinkClass} onClick={closeAllMenus}>
+                                  Inventario General
+                                </NavLink>
+                              </li>
+                              <li>
+                                <NavLink to="/Produccion/PageProduccion" className={ddLinkClass} onClick={closeAllMenus}>
+                                  Inventario Detalle
                                 </NavLink>
                               </li>
                             </ul>
